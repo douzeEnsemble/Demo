@@ -1,7 +1,7 @@
 import type { DemoApp } from "../apps";
 import { escapeHtml } from "../lib/dom";
 import { icons } from "../lib/icons";
-import { preferenceTogglesHtml, wirePreferenceToggles } from "./preferenceToggles";
+import { openPreferencesModal, preferencesButtonHtml } from "./preferencesModal";
 
 export interface AppShellOptions {
   app: DemoApp;
@@ -21,7 +21,7 @@ export function renderAppShell(root: HTMLElement, opts: AppShellOptions): HTMLEl
       <header class="app-header">
         <button type="button" class="icon-btn" id="shell-home" aria-label="Retour à l'accueil" title="Retour à l'accueil">${icons.back}</button>
         <h1 class="app-title"><span class="app-title-icon">${icons[app.icon]}</span>${escapeHtml(app.name)}</h1>
-        <div class="app-header-actions">${preferenceTogglesHtml()}</div>
+        ${preferencesButtonHtml()}
       </header>
       <div class="dataset-bar">
         <span class="seed-chip" title="Même graine, mêmes données : recharger ou partager ce lien redonne exactement ce jeu de données.">
@@ -32,7 +32,7 @@ export function renderAppShell(root: HTMLElement, opts: AppShellOptions): HTMLEl
       <main class="app-content" id="app-content"></main>
     </div>
   `;
-  wirePreferenceToggles(root.querySelector(".app-header-actions")!);
+  root.querySelector("[data-preferences]")!.addEventListener("click", openPreferencesModal);
   root.querySelector("#shell-home")!.addEventListener("click", opts.onHome);
   root.querySelector("#shell-regenerate")!.addEventListener("click", opts.onRegenerate);
   return root.querySelector<HTMLElement>("#app-content")!;

@@ -1,8 +1,6 @@
 export type ThemePreference = "system" | "light" | "dark";
 
 const KEY = "demo:theme";
-const NEXT: Record<ThemePreference, ThemePreference> = { system: "light", light: "dark", dark: "system" };
-const LABEL: Record<ThemePreference, string> = { system: "Auto", light: "Clair", dark: "Sombre" };
 
 function isThemePreference(value: unknown): value is ThemePreference {
   return value === "system" || value === "light" || value === "dark";
@@ -29,14 +27,4 @@ export function setThemePreference(pref: ThemePreference): void {
     // storage unavailable, theme just won't persist across reloads
   }
   applyTheme(pref);
-}
-
-export function cycleThemePreference(): ThemePreference {
-  const next = NEXT[getThemePreference()];
-  setThemePreference(next);
-  return next;
-}
-
-export function themeLabel(pref: ThemePreference): string {
-  return LABEL[pref];
 }

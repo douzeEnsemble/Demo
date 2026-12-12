@@ -42,7 +42,7 @@
 }
 
 /* Mode accessibilité : trois réglages indépendants (voir
-   accessibilityPreference.ts/accessibilityModal.ts), chacun un attribut
+   accessibilityPreference.ts/preferencesModal.ts), chacun un attribut
    booléen sur <html>, activables séparément selon le besoin réel de la
    personne plutôt qu'un seul bouton qui change tout à la fois. */
 
@@ -530,34 +530,6 @@ legend {
 :root[data-large-text] .home {
   padding-left: 0.5rem;
   padding-right: 0.5rem;
-}
-
-/* Préférences en bas à droite, sur l'accueil comme dans chaque démo. */
-.home-toggles,
-.app-header-actions {
-  position: fixed;
-  right: 1rem;
-  bottom: calc(1rem + env(safe-area-inset-bottom));
-  z-index: 15;
-  display: flex;
-  gap: 0.5rem;
-}
-
-.home-toggles .icon-btn,
-.app-header-actions .icon-btn {
-  font-size: 1.2rem;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 2px solid var(--border);
-  border-radius: 50%;
-  background: var(--surface);
-}
-
-.home-toggles .icon-btn:hover,
-.home-toggles .icon-btn:focus-visible,
-.app-header-actions .icon-btn:hover,
-.app-header-actions .icon-btn:focus-visible {
-  border-color: var(--primary);
 }
 
 /* Monogramme douzeEnsemble, lien vers le site. */
@@ -1198,4 +1170,80 @@ legend {
   border-radius: 999px;
   border: 1px solid var(--warning);
   color: var(--warning);
+}
+
+/* Réglages : bouton rond en haut à droite de chaque écran (famille douzeEnsemble). */
+.icon-btn.prefs-btn {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  font-size: 1.2rem;
+}
+
+.icon-btn.prefs-btn:hover,
+.icon-btn.prefs-btn:focus-visible {
+  border-color: var(--primary);
+}
+
+.theme-segments {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
+  margin: 0 0 0.75rem;
+  padding: 0.2rem;
+  border: 1px solid var(--border);
+  border-radius: 2rem;
+}
+
+.theme-segments legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.theme-segment {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  border-radius: 2rem;
+  cursor: pointer;
+}
+
+/* La radio reste là pour le clavier et les lecteurs d'écran : elle couvre le segment, sans se voir. */
+.theme-segment input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.theme-segment:has(input:checked) {
+  background: var(--primary);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.theme-segment:has(input:focus-visible) {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.home > .prefs-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+.app-header > .prefs-btn {
+  margin-left: auto;
+  flex-shrink: 0;
 }

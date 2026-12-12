@@ -13,7 +13,10 @@ describe("renderAppShell", () => {
     expect(root.contains(content)).toBe(true);
     expect(root.querySelector(".app-title")!.innerHTML).toContain("Roue &lt;de&gt; tirage");
     expect(root.querySelector("#shell-seed")!.textContent).toBe("K7P2QX");
-    expect(root.querySelector("#theme-toggle")).not.toBeNull();
+    expect(root.querySelector("[data-preferences]")).not.toBeNull();
+    (root.querySelector("[data-preferences]") as HTMLElement).click();
+    expect(document.querySelector(".preferences-modal")).not.toBeNull();
+    document.querySelector(".modal-overlay")!.remove();
   });
 
   it("branche retour à l'accueil et « Nouvelles données »", () => {
