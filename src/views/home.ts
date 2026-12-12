@@ -7,6 +7,7 @@ import { icons } from "../lib/icons";
 export function mountHomeView(root: HTMLElement, navigate: (path: string) => void): () => void {
   root.innerHTML = `
     <div class="home">
+      <a class="monogram" href="https://www.douzeensemble.fr/"><img src="${import.meta.env.BASE_URL}monogramme.svg" width="64" height="64" alt="Site douzeEnsemble" /></a>
       <div class="home-toggles">${preferenceTogglesHtml()}</div>
       <header class="home-header">
         <div class="logo">${icons.grid}</div>

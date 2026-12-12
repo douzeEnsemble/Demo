@@ -11,6 +11,15 @@ describe("mountHomeView", () => {
     document.body.replaceChildren(root);
   });
 
+  it("le monogramme douzeEnsemble mène au site et porte un nom accessible", () => {
+    mountHomeView(root, () => {});
+    const link = root.querySelector("a.monogram")!;
+    expect(link.getAttribute("href")).toBe("https://www.douzeensemble.fr/");
+    const img = link.querySelector("img")!;
+    expect(img.getAttribute("src")).toBe(`${import.meta.env.BASE_URL}monogramme.svg`);
+    expect(img.getAttribute("alt")).toBe("Site douzeEnsemble");
+  });
+
   it("liste une carte par démo, avec un vrai lien", () => {
     mountHomeView(root, () => {});
     const cards = root.querySelectorAll<HTMLAnchorElement>(".app-card");
