@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Design
+
+L'apparence suit la famille douzeEnsemble, dont la référence est le `DESIGN.md` du dépôt `Website` : neutres communs, un seul accent (prune, `--accent` / `--primary`), titres en Bricolage Grotesque auto-hébergée (`src/fonts/`), cartes à filet supérieur, boutons pilule (rempli pour la seule action principale), préférences en bas à droite, monogramme « dE » (`public/monogramme.svg`). Une couleur se déclare une seule fois avec `light-dark()`.
+
 ## Commandes
 
 ```bash
@@ -46,13 +50,13 @@ Vitrine de petites applications de démonstration : un accueil qui liste les dé
 
 - Une démo = un dossier `src/apps/<nom>/` : `generator.ts` (types + générateur `generateXxx(rng, today)` + opérations pures qui renvoient un nouvel état ou un code d'erreur sous forme de chaîne, jamais d'exception) et `view.ts` (`mountXxx(root, ctx)` → fonction de nettoyage). La vue garde l'état en mémoire (`let state`), appelle les opérations pures et re-rend par `innerHTML` + délégation d'événements ; toute logique métier va dans `generator.ts`.
 - `src/apps.ts` est le registre (slug, nom, accroche, icône, `load()` en import dynamique) : l'accueil (`src/views/home.ts`) et le routeur (`src/main.ts`) s'en déduisent. Ajouter une démo ne touche ni l'un ni l'autre.
-- `src/components/appShell.ts` rend l'en-tête commun (retour, titre, graine, « Nouvelles données », thème, accessibilité) et renvoie l'élément où la démo se monte : une démo ne touche jamais à l'en-tête.
+- `src/components/appShell.ts` rend l'en-tête commun (retour, titre, graine, « Nouvelles données », réglages) et renvoie l'élément où la démo se monte : une démo ne touche jamais à l'en-tête.
 - Le routeur (`src/main.ts`) reprend le schéma de KoiKiManke : `renderToken` pour écarter un chargement devenu obsolète, l'ancienne vue n'est nettoyée qu'une fois la nouvelle prête. Un slug inconnu redirige vers l'accueil.
 - Tout texte (y compris généré) passe par `escapeHtml()` avant d'être interpolé dans un gabarit.
 
 ### Préférences
 
-Thème (`src/lib/theme.ts`) et accessibilité (`src/lib/accessibilityPreference.ts`, `src/components/accessibilityModal.ts`) sont repris tels quels des autres projets (clés `demo:theme`/`demo:a11y`), communs à toutes les démos. La roue respecte `data-reduce-motion` et `prefers-reduced-motion` (arrêt immédiat). `src/lib/confirmClick.ts` (confirmation au même endroit) sert à l'annulation d'une réservation.
+Thème (`src/lib/theme.ts`) et accessibilité (`src/lib/accessibilityPreference.ts`, `src/components/preferencesModal.ts`, un seul bouton en haut à droite de chaque écran) sont repris tels quels des autres projets (clés `demo:theme`/`demo:a11y`), communs à toutes les démos. La roue respecte `data-reduce-motion` et `prefers-reduced-motion` (arrêt immédiat). `src/lib/confirmClick.ts` (confirmation au même endroit) sert à l'annulation d'une réservation.
 
 ### CI/CD
 

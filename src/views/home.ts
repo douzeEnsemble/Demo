@@ -1,5 +1,5 @@
 import { DEMO_APPS } from "../apps";
-import { preferenceTogglesHtml, wirePreferenceToggles } from "../components/preferenceToggles";
+import { openPreferencesModal, preferencesButtonHtml } from "../components/preferencesModal";
 import { appPath } from "../lib/basePath";
 import { escapeHtml } from "../lib/dom";
 import { icons } from "../lib/icons";
@@ -7,7 +7,8 @@ import { icons } from "../lib/icons";
 export function mountHomeView(root: HTMLElement, navigate: (path: string) => void): () => void {
   root.innerHTML = `
     <div class="home">
-      <div class="home-toggles">${preferenceTogglesHtml()}</div>
+      <a class="monogram" href="https://www.douzeensemble.fr/"><img src="${import.meta.env.BASE_URL}monogramme.svg" width="64" height="64" alt="Site douzeEnsemble" /></a>
+      ${preferencesButtonHtml()}
       <header class="home-header">
         <div class="logo">${icons.grid}</div>
         <h1>Démos</h1>
@@ -34,7 +35,7 @@ export function mountHomeView(root: HTMLElement, navigate: (path: string) => voi
       <p class="home-version">Version ${escapeHtml(__APP_VERSION__)}</p>
     </div>
   `;
-  wirePreferenceToggles(root.querySelector(".home-toggles")!);
+  root.querySelector("[data-preferences]")!.addEventListener("click", openPreferencesModal);
 
   // Liens réels (ouvrables dans un nouvel onglet, copiables), interceptés
   // seulement pour un clic simple afin de naviguer sans recharger la page.

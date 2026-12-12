@@ -11,13 +11,25 @@ describe("mountHomeView", () => {
     document.body.replaceChildren(root);
   });
 
+  it("le monogramme douzeEnsemble mène au site et porte un nom accessible", () => {
+    mountHomeView(root, () => {});
+    const link = root.querySelector("a.monogram")!;
+    expect(link.getAttribute("href")).toBe("https://www.douzeensemble.fr/");
+    const img = link.querySelector("img")!;
+    expect(img.getAttribute("src")).toBe(`${import.meta.env.BASE_URL}monogramme.svg`);
+    expect(img.getAttribute("alt")).toBe("Site douzeEnsemble");
+  });
+
   it("liste une carte par démo, avec un vrai lien", () => {
     mountHomeView(root, () => {});
     const cards = root.querySelectorAll<HTMLAnchorElement>(".app-card");
     expect(cards).toHaveLength(DEMO_APPS.length);
     expect(cards[0].getAttribute("href")).toBe(`/${DEMO_APPS[0].slug}`);
     expect(cards[0].textContent).toContain(DEMO_APPS[0].name);
-    expect(root.querySelector("#theme-toggle")).not.toBeNull();
+    expect(root.querySelector("[data-preferences]")).not.toBeNull();
+    (root.querySelector("[data-preferences]") as HTMLElement).click();
+    expect(document.querySelector(".preferences-modal")).not.toBeNull();
+    document.querySelector(".modal-overlay")!.remove();
   });
 
   it("affiche la version injectée à la construction (VER-09)", () => {
