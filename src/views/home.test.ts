@@ -26,7 +26,10 @@ describe("mountHomeView", () => {
     expect(cards).toHaveLength(DEMO_APPS.length);
     expect(cards[0].getAttribute("href")).toBe(`/${DEMO_APPS[0].slug}`);
     expect(cards[0].textContent).toContain(DEMO_APPS[0].name);
-    expect(root.querySelector("#theme-toggle")).not.toBeNull();
+    expect(root.querySelector("[data-preferences]")).not.toBeNull();
+    (root.querySelector("[data-preferences]") as HTMLElement).click();
+    expect(document.querySelector(".preferences-modal")).not.toBeNull();
+    document.querySelector(".modal-overlay")!.remove();
   });
 
   it("affiche la version injectée à la construction (VER-09)", () => {
