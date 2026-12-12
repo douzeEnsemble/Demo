@@ -922,6 +922,7 @@ legend {
 }
 
 .search-field {
+  min-width: 0;
   flex: 1 1 220px;
   display: flex;
   align-items: center;
@@ -980,6 +981,7 @@ legend {
 }
 
 .product-stock {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: 0.2rem;
